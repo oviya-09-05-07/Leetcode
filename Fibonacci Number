@@ -1,0 +1,20 @@
+class Solution {
+    public int fib(int n) {
+    int total = 0;
+    if(n == 1)
+    {
+        return 1;
+    }
+    int count = 1;
+    int no1 = 0;
+    int no2 = 1;
+    while(count < n)
+    {
+        total = no1 + no2;
+        no1 = no2;
+        no2 = total;
+        count++;
+    }
+    return total;
+    }
+}
