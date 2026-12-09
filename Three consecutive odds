@@ -1,0 +1,15 @@
+class Solution {
+    public boolean threeConsecutiveOdds(int[] arr) {
+        boolean a = false, b = false, c = false;
+        for (int i : arr) {
+            if (i % 2 == 1)
+                c = true;
+            if (a && b && c)
+                return true;
+            a = b;
+            b = c;
+            c = false;
+        }
+        return false;
+    }
+}
