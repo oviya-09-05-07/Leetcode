@@ -1,0 +1,25 @@
+import java.util.*;
+class BrowserHistory {
+    ArrayList<String> list;
+    int current;
+    public BrowserHistory(String homepage) {
+        list = new ArrayList<>();
+        list.add(homepage);
+        current = 0;
+    }
+    public void visit(String url) {
+        while (list.size() > current + 1) {
+            list.remove(list.size() - 1);
+        }
+        list.add(url);
+        current++;
+    }
+    public String back(int steps) {
+        current = Math.max(0, current - steps);
+        return list.get(current);
+    }
+    public String forward(int steps) {
+        current = Math.min(list.size() - 1, current + steps);
+        return list.get(current);
+    }
+}
